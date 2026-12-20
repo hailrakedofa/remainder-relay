@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1818">
+<meta name="description" content="Offline ERC-20 allocation simulator. Compare weighted token budgets, inspect exact rounding, and export an auditable smallest-unit ledger.">
+<title>Remainder Relay · Exact token allocation</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<header class="rail">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8h14L9 16h20M3 24h14l-8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/><circle cx="27" cy="8" r="2" fill="#f4c576"/></svg><span>Remainder Relay</span></div>
+  <span class="local"><i aria-hidden="true"></i> Local workbench <span> / No wallet</span></span>
+</header>
+<main id="main">
+  <section class="intro" aria-labelledby="headline">
+    <div class="kicker"><span>ERC-20</span> ALLOCATION WORKBENCH</div>
+    <h1 id="headline">Every last <em>unit.</em></h1>
+    <p>Split token budgets by weight. See exactly who gets the leftovers, and what changes when the budget moves by one base unit.</p>
+    <nav aria-label="Example plans"><button type="button" id="demo" aria-pressed="true">The one-unit surprise</button><button type="button" id="precision" aria-pressed="false">Six-decimal example</button><button type="button" id="blank" aria-pressed="false">New plan</button></nav>
+  </section>
+  <div class="workspace">
+    <section class="setup" aria-labelledby="inputs">
+      <div class="panelhead"><span class="index">01</span><h2 id="inputs">Set up the split</h2></div>
+      <form id="input" novalidate>
+        <div class="twocol">
+          <label>Token symbol<input id="symbol" maxlength="10" spellcheck="false" aria-describedby="units-hint"></label>
+          <label>Decimals<input id="decimals" maxlength="3" inputmode="numeric" aria-describedby="units-hint"></label>
+        </div>
+        <p class="hint" id="units-hint">Enter the token's precision yourself. Nothing is looked up.</p>
+        <div class="twocol budgets">
+          <label><i aria-hidden="true" class="dot before"></i> Baseline<input id="a" maxlength="335" inputmode="decimal"></label>
+          <label><i aria-hidden="true" class="dot after"></i> Candidate<input id="b" maxlength="335" inputmode="decimal"></label>
+        </div>
+        <button type="button" id="step" class="subtle">Candidate = baseline + 1 base unit</button>
+        <label class="policy">Rounding policy<select id="policy"><option value="largest">Largest remainder</option><option value="floor">Round down · keep leftover</option></select></label>
+        <label for="csv">Recipients &amp; weights <span class="labelnote">ID,WEIGHT</span></label>
+        <textarea id="csv" rows="8" maxlength="80000" spellcheck="false" aria-describedby="csv-hint"></textarea>
+        <p class="hint" id="csv-hint">One ID and whole-number weight per line. Up to 500. Use aliases rather than addresses.</p>
+        <div class="filebar"><button type="button" id="open">Open plan</button><button type="button" id="save">Save plan</button><input type="file" id="plan-file" accept=".json,application/json" hidden></div>
+      </form>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+    <section class="results" aria-labelledby="results-heading">
+      <div class="panelhead"><span class="index">02</span><h2 id="results-heading">Compare the outcome</h2><button type="button" id="export">Export audit CSV <span aria-hidden="true">↓</span></button></div>
+      <div id="invalid" class="invalid" hidden>Fix the plan error to see a fresh comparison.</div>
+      <div id="result-data">
+        <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <div class="stats">
+          <div><span>BASELINE · TOKEN AMOUNT</span><strong id="aTotal"></strong></div>
+          <div><span>CANDIDATE · TOKEN AMOUNT</span><strong id="bTotal"></strong></div>
+          <div><span>CHANGE · BASE UNITS</span><strong id="difference"></strong></div>
+        </div>
+        <div id="banner" class="banner"><div class="badge" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12 12 3M5 3h7v7"/></svg></div><div><strong id="verdict"></strong><p id="explanation"></p></div></div>
+        <figure class="ribbons">
+          <figcaption><h3>How the split moved</h3><span>Common scale · select a recipient</span></figcaption>
+          <div id="strands"></div>
+          <p id="overflow" class="hint"></p>
+        </figure>
+        <div class="tablehead"><h3>Recipient ledger</h3><span>Exact base units</span></div>
+        <div class="tableviewport" tabindex="0" aria-label="Recipient ledger, scroll horizontally if needed">
+          <table id="ledger"><thead><tr><th scope="col">Recipient</th><th scope="col">Weight</th><th scope="col">Baseline</th><th scope="col">Candidate</th><th scope="col">Net</th></tr></thead><tbody id="ledger-body"></tbody><tfoot id="ledger-footer"></tfoot></table>
+        </div>
+        <aside class="audit" aria-labelledby="inspect-title"><div><span class="labelnote">ROUNDING TRACE</span><h3 id="inspect-title">Select a recipient</h3></div><dl id="audit-lines"></dl></aside>
+      </div>
+    </section>
+  </div>
+  <footer><strong>Planning only.</strong> Remainder Relay does not fetch token metadata, connect a wallet, construct transfers, or advise on distributions. Values are computed locally. It does not autosave.</footer>
+</main>
+<script>/* CORE */
+/* APP */</script>
+</body>
+</html>

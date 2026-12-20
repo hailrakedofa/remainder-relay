@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="t d">
+<title id="t">One-unit surprise</title><desc id="d">Remainder Relay sample. Budget 25 to 26. Orbit and Signal lose one base unit each with largest remainder.</desc>
+<rect width="760" height="340" rx="20" fill="#132323"/><path d="M0 67H760M398 67V340" stroke="#344a44"/>
+<g font-family="system-ui,sans-serif"><text x="28" y="42" fill="#c2f27c" font-size="19" font-weight="700">Remainder Relay</text><text x="730" y="41" text-anchor="end" fill="#a7c2b7" font-size="13">SYNTHETIC EXAMPLE · BASE UNITS</text>
+<text x="28" y="105" fill="#a7c2b7" font-size="15">BUDGET</text><text x="28" y="173" fill="#ebf5e8" font-size="59" font-family="Georgia,serif">25 <tspan fill="#c2f27c">→</tspan> 26</text>
+<rect x="28" y="213" width="340" height="78" rx="10" fill="#413323" stroke="#916b3a"/><text x="46" y="244" fill="#ffd399" font-size="18" font-weight="700">Two recipients get less.</text><text x="46" y="268" fill="#f6e4d0" font-size="14">The largest remainders change rank.</text>
+<text x="420" y="110" fill="#ebf5e8" font-size="18" font-weight="700">Orbit</text><text x="420" y="205" fill="#ebf5e8" font-size="18" font-weight="700">Signal</text>
+<g fill="#85d6af"><rect x="420" y="125" width="180" height="13" rx="2"/><rect x="420" y="220" width="180" height="13" rx="2"/></g><g fill="#f1bc77"><rect x="420" y="143" width="120" height="13" rx="2"/><rect x="420" y="238" width="120" height="13" rx="2"/></g>
+<g fill="#ffd399" font-size="20"><text x="716" y="148" text-anchor="end">−1</text><text x="716" y="243" text-anchor="end">−1</text></g><text x="420" y="290" fill="#a7c2b7" font-size="13">Green top: baseline · Gold bottom: candidate</text></g></svg>

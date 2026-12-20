@@ -1,0 +1,5 @@
+# Verification
+
+- **Exact arithmetic:** 12 Node suites, including 2,400 amount round trips across all 256 ERC-20 decimal counts, 6,400 deterministic split cases for conservation, quota bounds, deterministic ties and floor monotonicity, and 1,800 exhaustive small-instance oracle comparisons for absolute quota error. Cases include zero weights, a zero budget, exactly one unit, 500 recipients, bad and duplicate IDs, and the uint256 ceiling with larger intermediate products.
+- **Browser:** 109 assertions in offline Chromium. Includes integer and six-decimal demo flows, keyboard and emulated touch, CSV byte-content checks, a 500-row export, file save/reopen and recovery from a malformed file, layout at 23 widths from 320 to 1920 CSS pixels, and five axe scans. No external requests or browser errors observed. Reviewed rendered desktop and mobile images.
+- **Limits:** No real token metadata, wallets, transfer construction, testnet/mainnet interaction, physical phone, Safari or Firefox claim. Spreadsheet software can round long numeric fields in the audit CSV; import them as text. The simulation does not model token-specific transfer contracts or fees.
